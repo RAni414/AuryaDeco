@@ -32,14 +32,12 @@ $commercePage = in_array(basename($_SERVER['SCRIPT_NAME'] ?? ''), ['panier.php',
 <link rel="stylesheet" href="<?= e(url('assets/css/reviews.css')) ?>?v=4">
 <link rel="stylesheet" href="<?= e(url('assets/css/storefront.css')) ?>?v=2">
 <link rel="stylesheet" href="<?= e(url('assets/css/navigation-drawer.css')) ?>?v=2">
-<link rel="stylesheet" href="<?= e(url('assets/css/announcement.css')) ?>?v=1">
 <link rel="stylesheet" href="<?= e(url('assets/css/header-layout.css')) ?>?v=2">
 <link rel="icon" type="image/png" href="<?= e(url('assets/images/aurya-icon.png')) ?>?v=1">
 <link rel="apple-touch-icon" href="<?= e(url('assets/images/aurya-icon.png')) ?>?v=1">
 </head>
 <body<?= $commercePage ? ' class="commerce-page"' : '' ?>>
 <a class="skip" href="#app">Aller au contenu</a>
-<?php require __DIR__ . '/announcement.php'; ?>
 <div class="topbar"><div class="wrap">
   <span>Livraison partout en Tunisie<?= $freeDelivery > 0 ? ' · offerte dès ' . e(money($freeDelivery)) : '' ?></span>
   <?php if ($publicPhone !== ''): ?><a href="tel:<?= e(preg_replace('/[^+0-9]/', '', $publicPhone)) ?>">Commandes : <?= e($publicPhone) ?></a><?php endif; ?>
