@@ -6,7 +6,7 @@ header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=300');
 $paths = ['', 'boutique.php', 'boutique.php?cat=plante', 'boutique.php?cat=pot', 'boutique.php?cat=acc', 'page.php?p=pro', 'page.php?p=contact', 'page.php?p=livraison'];
 foreach (BANDS as $key => $label) $paths[] = 'boutique.php?cat=plante&taille=' . $key;
-foreach (MATS as $key => $label) $paths[] = 'boutique.php?cat=pot&mat=' . $key;
+foreach (pot_materials() as $key => $label) $paths[] = 'boutique.php?cat=pot&mat=' . $key;
 foreach (db()->query('SELECT slug FROM products WHERE active=1 ORDER BY id')->fetchAll(PDO::FETCH_COLUMN) as $slug) $paths[] = 'produit.php?p=' . rawurlencode($slug);
 $categories = catalogue_categories();
 $visibleParents = [];

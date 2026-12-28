@@ -289,10 +289,22 @@ function sizes_text(array $p): string
     return implode(' / ', $vals);
 }
 
+function pot_materials(bool $visibleOnly = true): array
+{
+    require_once __DIR__ . '/navigation.php';
+    $saved = json_decode(setting('navigation_menu'), true);
+    $children = navigation_merge(is_array($saved) ? $saved : [])['pot']['children'];
+    $labels = [];
+    foreach ($children as $key => $child) {
+        if (!$visibleOnly || $child['visible']) $labels[$key] = $child['label'];
+    }
+    return $labels;
+}
+
 function sub_text(array $p): string
 {
     if ($p['kind'] === 'pot') {
-        return MATS[$p['mat']] ?? 'Pot';
+        return pot_materials(false)[$p['mat']] ?? 'Pot';
     }
     return !empty($p['tomb']) ? 'Plante tombante' : KINDS[$p['kind']];
 }

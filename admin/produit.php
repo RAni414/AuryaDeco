@@ -213,7 +213,7 @@ admin_header($p['id'] ? 'Modifier ' . $p['name'] : 'Nouveau produit', 'produits'
       </div>
       <div class="row only-plante"><label class="check"><input type="checkbox" name="tomb" value="1" <?= $p['tomb'] ? 'checked' : '' ?>> Plante tombante</label></div>
       <div class="row only-pot">
-        <label class="field">Matière<select name="mat"><?= $opt(MATS, $p['mat'] ?? 'ciment') ?></select></label>
+        <label class="field">Matière<select name="mat"><?= $opt(pot_materials(false), $p['mat'] ?? 'ciment') ?></select></label>
         <label class="field">Forme (illustration)<select name="shape"><?= $opt(POT_SHAPES, $p['shape'] ?? 'cyl') ?></select></label>
         <label class="field">Couleur (illustration)<input type="color" name="color" value="<?= e($p['color'] ?: '#B6B2A9') ?>"></label>
       </div>

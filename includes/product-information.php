@@ -23,7 +23,7 @@ function product_information(array $product): array
         if ($colors) $facts['Couleurs'] = implode(', ', $colors);
     } else $facts[($product['type'] ?? '') === 'pebbles' ? 'Poids disponibles' : 'Formats disponibles'] = sizes_text($product);
     $material = trim((string)($product['material_text'] ?? ''));
-    if ($material === '' && $product['kind'] === 'pot') $material = MATS[$product['mat'] ?? ''] ?? '';
+    if ($material === '' && $product['kind'] === 'pot') $material = pot_materials(false)[$product['mat'] ?? ''] ?? '';
     if ($material !== '') $facts['Matière'] = $material;
     $uses = ['interieur' => 'Intérieur', 'exterieur' => 'Extérieur', 'mixte' => 'Intérieur et extérieur'];
     if (isset($uses[$product['usage_place'] ?? ''])) $facts['Utilisation'] = $uses[$product['usage_place']];

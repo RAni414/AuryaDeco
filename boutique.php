@@ -3,7 +3,8 @@ require __DIR__ . '/includes/bootstrap.php';
 
 $cat = $_GET['cat'] ?? '';
 $taille = $_GET['taille'] ?? '';
-$mat = $_GET['mat'] ?? '';
+$materials = pot_materials();
+$mat = is_string($_GET['mat'] ?? null) && isset($materials[$_GET['mat']]) ? $_GET['mat'] : '';
 $promo = !empty($_GET['promo']);
 $q = trim((string)($_GET['q'] ?? ''));
 $tri = $_GET['tri'] ?? '';
@@ -19,7 +20,13 @@ if ($taille === 'tombantes') {
     $where[] = "p.kind = 'plante' AND p.tomb = 0 AND EXISTS (SELECT 1 FROM variants v WHERE v.product_id = p.id AND v.height BETWEEN ? AND ?)";
     array_push($params, $a, $b);
 }
-if (isset(MATS[$mat])) { $where[] = 'p.mat = ?'; $params[] = $mat; }
+if ($mat !== '') {
+    $where[] = 'p.mat = ?';
+    $params[] = $mat;
+} elseif ($cat === 'pot' && count($materials) < count(MATS)) {
+    $where[] = $materials ? 'p.mat IN (' . implode(',', array_fill(0, count($materials), '?')) . ')' : '1 = 0';
+    $params = array_merge($params, array_keys($materials));
+}
 if ($promo) { $where[] = 'EXISTS (SELECT 1 FROM variants v WHERE v.product_id = p.id AND v.old_price > v.price)'; }
 if ($q !== '') { $where[] = '(p.name LIKE ? OR p.description LIKE ?)'; $like = '%' . str_replace(['%', '_'], ['\%', '\_'], $q) . '%'; array_push($params, $like, $like); }
 
@@ -31,7 +38,7 @@ elseif ($tri === 'nom') $order = 'p.name ASC';
 
 $list = load_products(implode(' AND ', $where), $params, $order);
 
-$title = $q !== '' ? 'Résultats pour « ' . $q . ' »' : ($promo ? 'Promotions' : (isset(BANDS[$taille]) ? BANDS[$taille] : (isset(MATS[$mat]) ? 'Pots en ' . mb_strtolower(MATS[$mat]) : ($cat === 'plante' ? 'Plantes artificielles' : ($cat === 'pot' ? 'Pots' : ($cat === 'acc' ? 'Accessoires' : 'Toute la boutique'))))));
+$title = $q !== '' ? 'Résultats pour « ' . $q . ' »' : ($promo ? 'Promotions' : (isset(BANDS[$taille]) ? BANDS[$taille] : (isset($materials[$mat]) ? 'Pots en ' . mb_strtolower($materials[$mat]) : ($cat === 'plante' ? 'Plantes artificielles' : ($cat === 'pot' ? 'Pots' : ($cat === 'acc' ? 'Accessoires' : 'Toute la boutique'))))));
 require_once __DIR__ . '/includes/plant-category-content.php';
 $plantCategoryContent = plant_category_is_main($_GET) ? plant_category_content() : null;
 if ($plantCategoryContent) $title = $plantCategoryContent['title'];
@@ -57,7 +64,7 @@ require __DIR__ . '/includes/header.php';
   <?php elseif ($cat === 'pot'): ?>
     <div class="chips">
       <a class="chip" href="<?= e(shop_link(['mat' => ''])) ?>" aria-current="<?= $mat === '' ? 'true' : 'false' ?>">Toutes les matières</a>
-      <?php foreach (MATS as $k => $l): ?><a class="chip" href="<?= e(shop_link(['mat' => $k])) ?>" aria-current="<?= $mat === $k ? 'true' : 'false' ?>"><?= e($l) ?></a><?php endforeach; ?>
+      <?php foreach ($materials as $k => $l): ?><a class="chip" href="<?= e(shop_link(['mat' => $k])) ?>" aria-current="<?= $mat === $k ? 'true' : 'false' ?>"><?= e($l) ?></a><?php endforeach; ?>
     </div>
   <?php endif; ?>
   <form class="filters" method="get" action="<?= e(url('boutique.php')) ?>" data-autosubmit>

@@ -54,7 +54,7 @@ require __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
     <div>
-      <span class="muted"><?= e($p['kind'] === 'pot' ? 'Pot en ' . mb_strtolower(MATS[$p['mat']] ?? '') : sub_text($p)) ?></span>
+      <span class="muted"><?= e($p['kind'] === 'pot' ? 'Pot en ' . mb_strtolower(pot_materials(false)[$p['mat']] ?? '') : sub_text($p)) ?></span>
       <h1><?= e($p['name']) ?></h1>
       <?php if ($v): ?>
       <form method="post" action="<?= e(url('panier.php')) ?>" id="buyForm">
@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
           <div><dt>Entretien</dt><dd>Un coup de chiffon de temps en temps</dd></div>
         <?php elseif ($p['kind'] === 'pot'): ?>
           <div><dt>Tailles disponibles</dt><dd><?= e(sizes_text($p)) ?></dd></div>
-          <div><dt>Matière</dt><dd><?= e(MATS[$p['mat']] ?? '') ?></dd></div>
+          <div><dt>Matière</dt><dd><?= e(pot_materials(false)[$p['mat']] ?? '') ?></dd></div>
         <?php else: ?>
           <div><dt>Format</dt><dd><?= e(sizes_text($p)) ?></dd></div>
         <?php endif; ?>
