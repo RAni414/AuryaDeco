@@ -8,6 +8,13 @@ if (preg_match('/^(.+?)(\p{Lu}[^\p{Lu}]*)$/u', $shopName, $m)) {
 $q = $_GET['q'] ?? '';
 $publicPhone = public_contact_number();
 $freeDelivery = (float)setting('free_shipping');
+$topbarMessage = trim(setting('topbar'));
+if ($topbarMessage === '' || $topbarMessage === default_settings()['topbar']) {
+    $topbarMessage = 'Livraison partout en Tunisie';
+    if ($freeDelivery > 0) {
+        $topbarMessage .= ' · offerte dès ' . money($freeDelivery);
+    }
+}
 $commercePage = in_array(basename($_SERVER['SCRIPT_NAME'] ?? ''), ['panier.php', 'commande.php'], true);
 ?><!doctype html>
 <html lang="fr">
@@ -39,7 +46,7 @@ $commercePage = in_array(basename($_SERVER['SCRIPT_NAME'] ?? ''), ['panier.php',
 <body<?= $commercePage ? ' class="commerce-page"' : '' ?>>
 <a class="skip" href="#app">Aller au contenu</a>
 <div class="topbar"><div class="wrap">
-  <span>Livraison partout en Tunisie<?= $freeDelivery > 0 ? ' · offerte dès ' . e(money($freeDelivery)) : '' ?></span>
+  <span><?= e($topbarMessage) ?></span>
   <?php if ($publicPhone !== ''): ?><a href="tel:<?= e(preg_replace('/[^+0-9]/', '', $publicPhone)) ?>">Commandes : <?= e($publicPhone) ?></a><?php endif; ?>
 </div></div>
 
