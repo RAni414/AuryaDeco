@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../admin"
+		},
+		{
+			"path": "../assets"
+		},
+		{
+			"path": "."
+		},
+		{
+			"path": "../includes"
+		},
+		{
+			"path": "../uploads"
+		}
+	]
+}
